@@ -3,96 +3,171 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>USDT Transfer UI</title>
+  <title>USDT Transfer Panel</title>
 
   <script src="https://cdn.tailwindcss.com"></script>
 
   <style>
     body{
-      background:#071427;
+      background: linear-gradient(90deg,#07152b,#0d1e47);
       font-family: Arial, sans-serif;
+    }
+
+    .glass{
+      background: rgba(22,34,66,0.95);
+      backdrop-filter: blur(10px);
+    }
+
+    .input{
+      background:#222d4f;
+      border:2px solid #d14b6c;
+      color:white;
+    }
+
+    .input:focus{
+      outline:none;
+      border-color:#00cfff;
+    }
+
+    .btn-blue{
+      background: linear-gradient(90deg,#00c6ff,#009dff);
+    }
+
+    .btn-blue:hover{
+      opacity:.9;
+    }
+
+    .btn-dark{
+      background:#404966;
+    }
+
+    .btn-dark:hover{
+      background:#4c5678;
     }
   </style>
 </head>
 
-<body class="min-h-screen flex items-center justify-center p-5">
+<body class="min-h-screen p-6">
 
-  <div class="w-full max-w-md bg-[#101c35] rounded-3xl p-6 shadow-2xl border border-[#1f2b4a]">
+  <!-- HEADER -->
+  <div class="text-center mb-10">
 
-    <!-- Heading -->
-    <div class="text-center mb-8">
-      <h1 class="text-3xl font-bold text-cyan-400">
-        Transfer USDT
-      </h1>
+    <h1 class="text-5xl font-bold text-cyan-400 flex items-center justify-center gap-3">
+      👜 Admin Transfer Panel
+    </h1>
 
-      <p class="text-gray-400 mt-2 text-sm">
-        Web3 Wallet Interface
-      </p>
-    </div>
+    <p class="text-gray-400 mt-4 text-xl">
+      USDT Escrow Management System
+    </p>
 
-    <!-- Wallet Connect -->
-    <button
-      class="w-full bg-cyan-500 hover:bg-cyan-400 text-white font-semibold py-3 rounded-2xl transition mb-6">
-      Connect Wallet
-    </button>
+  </div>
 
-    <!-- Recipient -->
-    <div class="mb-5">
-      <label class="block text-gray-300 mb-2 text-sm">
-        Recipient Address
-      </label>
+  <!-- MAIN GRID -->
+  <div class="grid lg:grid-cols-3 gap-8 max-w-7xl mx-auto">
 
-      <input
-        type="text"
-        placeholder="0x..."
-        class="w-full bg-[#182544] border border-[#32456d] rounded-xl p-4 text-white outline-none focus:border-cyan-400"
-      />
-    </div>
+    <!-- LEFT PANEL -->
+    <div class="lg:col-span-2 glass rounded-3xl p-10 shadow-2xl border border-[#25345f]">
 
-    <!-- Amount -->
-    <div class="mb-5">
-      <label class="block text-gray-300 mb-2 text-sm">
-        Amount
-      </label>
+      <h2 class="text-4xl font-bold text-white mb-10">
+        Transfer USDT from Approved Wallet
+      </h2>
 
-      <div class="relative">
+      <!-- Recipient -->
+      <div class="mb-8">
+
+        <label class="block text-white text-xl mb-4">
+          Recipient Address
+        </label>
+
         <input
-          type="number"
-          placeholder="0.00"
-          class="w-full bg-[#182544] border border-[#32456d] rounded-xl p-4 text-white outline-none focus:border-cyan-400"
+          type="text"
+          placeholder="0x..."
+          class="input w-full rounded-2xl px-6 py-5 text-lg"
         />
 
-        <span class="absolute right-4 top-4 text-cyan-400 font-semibold">
-          USDT
-        </span>
+        <p class="text-gray-400 mt-3">
+          Enter the wallet address to receive
+        </p>
+
       </div>
+
+      <!-- From Wallet -->
+      <div class="mb-8">
+
+        <label class="block text-white text-xl mb-4">
+          From Address (Approved Wallet)
+        </label>
+
+        <input
+          type="text"
+          value="0xc5007e55837d11ed3716af796b6fa1aa4ab825ac"
+          class="w-full rounded-2xl px-6 py-5 text-lg bg-[#2b3558] border border-[#465178] text-gray-300"
+        />
+
+        <p class="text-gray-400 mt-3">
+          Enter the wallet address that has approved USDT spending
+        </p>
+
+      </div>
+
+      <!-- Amount -->
+      <div class="mb-10">
+
+        <label class="block text-white text-xl mb-4">
+          USDT Amount
+        </label>
+
+        <div class="relative">
+
+          <input
+            type="number"
+            placeholder="0.00"
+            class="input w-full rounded-2xl px-6 py-5 text-lg"
+          />
+
+          <span class="absolute right-6 top-5 text-cyan-400 font-bold text-xl">
+            USDT
+          </span>
+
+        </div>
+
+        <p class="text-gray-400 mt-3">
+          Amount to transfer (minimum 0.01 USDT)
+        </p>
+
+      </div>
+
+      <!-- BUTTONS -->
+      <div class="flex gap-6">
+
+        <button
+          class="btn-blue text-white text-2xl font-bold px-10 py-5 rounded-2xl shadow-lg">
+          Transfer USDT
+        </button>
+
+        <button
+          class="btn-dark text-white text-2xl font-bold px-10 py-5 rounded-2xl border border-[#67718f]">
+          Check Balance
+        </button>
+
+      </div>
+
     </div>
 
-    <!-- Balance Box -->
-    <div class="bg-[#182544] rounded-2xl p-4 mb-6 border border-[#2d4166]">
-      <div class="flex justify-between">
-        <span class="text-gray-400">
-          Wallet Balance
-        </span>
+    <!-- RIGHT PANEL -->
+    <div class="glass rounded-3xl p-10 border border-[#25345f] shadow-2xl">
 
-        <span class="text-green-400 font-bold">
-          0.00 USDT
-        </span>
+      <h2 class="text-4xl font-bold text-white mb-10">
+        Recent Transfers
+      </h2>
+
+      <div class="flex items-center justify-center h-[500px]">
+
+        <p class="text-gray-500 text-2xl italic">
+          No transfers yet
+        </p>
+
       </div>
-    </div>
-
-    <!-- Buttons -->
-    <div class="grid grid-cols-2 gap-4">
-
-      <button
-        class="bg-[#2a3757] hover:bg-[#36476f] text-white py-3 rounded-2xl font-semibold">
-        Check Balance
-      </button>
-
-      <button
-        class="bg-green-500 hover:bg-green-400 text-black py-3 rounded-2xl font-bold">
-        Send USDT
-      </button>
 
     </div>
 
